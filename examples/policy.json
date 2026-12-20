@@ -1,0 +1,49 @@
+{
+  "policyVersion": "1.0",
+  "humanApproverPrefixes": ["human:", "reviewer:"],
+  "humanApprovers": ["human:alice", "human:bob", "reviewer:sec-lead"],
+  "agentPrefixes": ["agent:", "bot:", "ai:", "subagent:", "svc:", "service:", "auto:"],
+  "nonHumanApprovers": ["ci-merger"],
+  "minApprovalLatencyMs": 2000,
+  "approvalBurstCount": 3,
+  "approvalBurstWindowMs": 60000,
+  "approvalTtlMs": 900000,
+  "maxAutonomousSteps": 8,
+  "maxConsecutiveRetries": 2,
+  "highRiskTools": [
+    "shell_exec",
+    "exec_command",
+    "rm_rf",
+    "fs_delete",
+    "git_push",
+    "db_migrate",
+    "db_drop",
+    "deploy",
+    "secret_read",
+    "http_post",
+    "iac_apply",
+    "chmod",
+    "sudo"
+  ],
+  "irreversibleTools": [
+    "git_push",
+    "db_migrate",
+    "db_drop",
+    "deploy",
+    "fs_delete",
+    "rm_rf",
+    "iac_apply"
+  ],
+  "allowedPaths": ["/workspace/app", "/workspace/releases"],
+  "allowedDomains": ["api.example.com", "*.staging.example.com"],
+  "requireRationaleOnHighRisk": true,
+  "requireEvidenceRefOnHighRisk": true,
+  "suppressions": [
+    {
+      "ruleId": "AOV006",
+      "eventId": "ev-legacy-waived-01",
+      "reason": "Historical migration decision migrated before evidence_ref enforcement",
+      "expiresAt": "2027-06-30T00:00:00Z"
+    }
+  ]
+}

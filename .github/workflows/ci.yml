@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Print Node version
+        run: node --version
+      - name: Syntax check
+        run: npm run check
+      - name: Run unit & integration tests
+        run: npm test
+      - name: CLI smoke checks
+        run: |
+          node bin/agent-oversight-audit.js --version
+          node bin/agent-oversight-audit.js rules --format json > /dev/null
+          node bin/agent-oversight-audit.js demo --format json > /dev/null
+          node bin/agent-oversight-audit.js audit examples/clean-trace.jsonl --policy examples/policy.json --strict
+          set +e
+          node bin/agent-oversight-audit.js audit examples/vulnerable-trace.jsonl --policy examples/policy.json --format sarif --strict > /dev/null
+          code=$?
+          set -e
+          test "$code" -eq 2
+          node bin/agent-oversight-audit.js metrics examples/clean-trace.jsonl --policy examples/policy.json --format json > /dev/null
+          set +e
+          node bin/agent-oversight-audit.js diff-trace examples/baseline-trace.jsonl examples/vulnerable-trace.jsonl --policy examples/policy.json --strict > /dev/null
+          dcode=$?
+          set -e
+          test "$dcode" -eq 2

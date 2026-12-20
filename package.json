@@ -1,0 +1,47 @@
+{
+  "name": "node-agent-oversight-audit",
+  "version": "0.1.0",
+  "description": "Offline deterministic AI agent trajectory and human-oversight auditor (zero-dep Node.js ESM CLI, AOV001-AOV012, SARIF v2.1.0)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "agent-oversight-audit": "./bin/agent-oversight-audit.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./rules": "./src/rules.js",
+    "./parser": "./src/parser.js",
+    "./analyzer": "./src/analyzer.js",
+    "./diff": "./src/diff.js",
+    "./sarif": "./src/sarif.js",
+    "./demo": "./src/demo.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/agent-oversight-audit.js && node --check src/index.js && node --check src/rules.js && node --check src/parser.js && node --check src/analyzer.js && node --check src/diff.js && node --check src/sarif.js && node --check src/demo.js && node --check test/parser.test.js && node --check test/analyzer.test.js && node --check test/diff-sarif-cli.test.js",
+    "demo": "node bin/agent-oversight-audit.js demo"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dddd56656/node-agent-oversight-audit.git"
+  },
+  "keywords": [
+    "ai-agent",
+    "human-oversight",
+    "audit",
+    "sarif",
+    "jsonl",
+    "policy",
+    "cli"
+  ]
+}
